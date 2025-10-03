@@ -299,68 +299,318 @@
     </div>
 
     <script>
-        const quotes = {
+        const quotesDatabase = {
             happy: {
                 emoji: '😊',
-                text: "That's wonderful! Your happiness is a light that brightens the world around you. Keep spreading those positive vibes!",
-                footer: "✨ Joy shared is joy doubled"
+                quotes: [
+                    {
+                        text: "That's wonderful! Your happiness is a light that brightens the world around you. Keep spreading those positive vibes!",
+                        footer: "✨ Joy shared is joy doubled"
+                    },
+                    {
+                        text: "Your smile is contagious! Today is a gift, and you're unwrapping it beautifully.",
+                        footer: "🌟 Happiness is homemade"
+                    },
+                    {
+                        text: "Riding high on life's beautiful wave! Your positive energy creates ripples of joy everywhere.",
+                        footer: "💫 Choose joy, spread light"
+                    },
+                    {
+                        text: "What a beautiful state of mind! Your happiness adds sunshine to the world.",
+                        footer: "☀️ Radiate positivity"
+                    },
+                    {
+                        text: "Your joy is magnetic! Keep dancing to the rhythm of your happy heart.",
+                        footer: "🎵 Happiness looks gorgeous on you"
+                    }
+                ]
             },
             excited: {
                 emoji: '🎉',
-                text: "Your excitement is contagious! Channel that amazing energy into something that makes your heart sing. Great things are coming your way!",
-                footer: "🌟 Excitement is the spark of possibility"
+                quotes: [
+                    {
+                        text: "Your excitement is contagious! Channel that amazing energy into something that makes your heart sing. Great things are coming your way!",
+                        footer: "🌟 Excitement is the spark of possibility"
+                    },
+                    {
+                        text: "That electric feeling means you're onto something amazing! Ride this wave of enthusiasm.",
+                        footer: "⚡ Your energy could power cities"
+                    },
+                    {
+                        text: "This is your moment! Let your excitement be the fuel that launches your dreams.",
+                        footer: "🚀 The universe loves your enthusiasm"
+                    },
+                    {
+                        text: "You're vibrating at the frequency of awesome! This energy is creating magic.",
+                        footer: "✨ Excitement is life's espresso shot"
+                    },
+                    {
+                        text: "That spark in your soul is lighting up possibilities! Amazing things happen to those who are excited about life.",
+                        footer: "🎆 Your vibe attracts your tribe"
+                    }
+                ]
             },
             grateful: {
                 emoji: '💝',
-                text: "Gratitude is the foundation of abundance. Your appreciative heart attracts even more blessings. Keep counting those beautiful moments!",
-                footer: "🙏 Gratitude turns what we have into enough"
+                quotes: [
+                    {
+                        text: "Gratitude is the foundation of abundance. Your appreciative heart attracts even more blessings. Keep counting those beautiful moments!",
+                        footer: "🙏 Gratitude turns what we have into enough"
+                    },
+                    {
+                        text: "A grateful heart is a magnet for miracles. Your appreciation is creating space for even more blessings.",
+                        footer: "💖 Thankfulness unlocks the fullness of life"
+                    },
+                    {
+                        text: "You've discovered the secret to happiness - gratitude! Watch how the universe responds to your thankful heart.",
+                        footer: "🌺 Gratitude is the best attitude"
+                    },
+                    {
+                        text: "Your grateful spirit illuminates everything around you. This is how abundance begins.",
+                        footer: "🌻 Count blessings, multiply joy"
+                    },
+                    {
+                        text: "In this moment of gratitude, you're richer than you know. Your thankful heart is pure gold.",
+                        footer: "⭐ Gratitude makes sense of our past and creates vision for tomorrow"
+                    }
+                ]
             },
             calm: {
                 emoji: '🕊️',
-                text: "Peace is a superpower. Your calm presence brings balance to everything around you. Cherish this serene moment.",
-                footer: "🌊 In stillness, we find strength"
+                quotes: [
+                    {
+                        text: "Peace is a superpower. Your calm presence brings balance to everything around you. Cherish this serene moment.",
+                        footer: "🌊 In stillness, we find strength"
+                    },
+                    {
+                        text: "Like a still lake reflecting the sky, your calmness mirrors infinite possibilities. This is powerful.",
+                        footer: "🍃 Serenity is not freedom from storm, but peace within it"
+                    },
+                    {
+                        text: "You've found the eye of life's hurricane. In this calm space, clarity blooms.",
+                        footer: "🌸 Peace begins with you"
+                    },
+                    {
+                        text: "Your tranquil energy is healing not just you, but everyone around you. Calmness is contagious.",
+                        footer: "💙 Still waters run deep"
+                    },
+                    {
+                        text: "In this moment of peace, you're exactly where you need to be. Trust the quiet.",
+                        footer: "🌙 Calm mind brings inner strength"
+                    }
+                ]
             },
             sad: {
                 emoji: '🌈',
-                text: "It's okay to feel this way. Your tears water the seeds of tomorrow's strength. Remember, even the darkest night will end, and the sun will rise again.",
-                footer: "💙 You are stronger than you know"
+                quotes: [
+                    {
+                        text: "It's okay to feel this way. Your tears water the seeds of tomorrow's strength. Remember, even the darkest night will end, and the sun will rise again.",
+                        footer: "💙 You are stronger than you know"
+                    },
+                    {
+                        text: "Your sadness is valid and temporary. Let it flow through you like a river - it's clearing space for joy to return.",
+                        footer: "🌊 Tears are liquid prayers"
+                    },
+                    {
+                        text: "Even the sky cries sometimes, and then creates rainbows. Your healing is already beginning.",
+                        footer: "🌈 After rain comes growth"
+                    },
+                    {
+                        text: "Be gentle with yourself. This feeling is just passing through, not moving in permanently.",
+                        footer: "🕊️ This chapter is not your final story"
+                    },
+                    {
+                        text: "Your heart is tender right now, and that's okay. Sometimes we need to break a little to let the light in.",
+                        footer: "✨ Stars can't shine without darkness"
+                    }
+                ]
             },
             anxious: {
                 emoji: '🌸',
-                text: "Take a deep breath, dear soul. You've overcome every challenge before this one. Trust yourself - you have everything you need within you.",
-                footer: "🌺 This too shall pass"
+                quotes: [
+                    {
+                        text: "Take a deep breath, dear soul. You've overcome every challenge before this one. Trust yourself - you have everything you need within you.",
+                        footer: "🌺 This too shall pass"
+                    },
+                    {
+                        text: "Your anxiety is lying to you. You are loved, capable, and going to be okay. One breath at a time.",
+                        footer: "💜 Breathe in peace, breathe out worry"
+                    },
+                    {
+                        text: "The universe has your back, even when your mind says otherwise. You're safer than you feel.",
+                        footer: "🌟 Anxiety is just excitement without breath"
+                    },
+                    {
+                        text: "Your nervous system is trying to protect you. Thank it, then gently remind it that you've got this.",
+                        footer: "🦋 From anxiety to butterfly transformation"
+                    },
+                    {
+                        text: "These waves of worry will pass. Anchor yourself in this moment - you're okay right here, right now.",
+                        footer: "⚓ You are the calm in your storm"
+                    }
+                ]
             },
             stressed: {
                 emoji: '🌿',
-                text: "Pause and breathe. You don't have to carry the weight of the world. Take it one step at a time - you're doing better than you think.",
-                footer: "💚 Progress, not perfection"
+                quotes: [
+                    {
+                        text: "Pause and breathe. You don't have to carry the weight of the world. Take it one step at a time - you're doing better than you think.",
+                        footer: "💚 Progress, not perfection"
+                    },
+                    {
+                        text: "Stress is not your story, just a chapter. You have the pen - write yourself some peace.",
+                        footer: "📝 You can do hard things"
+                    },
+                    {
+                        text: "You're juggling a lot, but remember - even jugglers take breaks. Permission to pause granted.",
+                        footer: "🎪 Rest is productive too"
+                    },
+                    {
+                        text: "The pressure you feel is creating a diamond. But diamonds form slowly - be patient with yourself.",
+                        footer: "💎 Pressure creates precious things"
+                    },
+                    {
+                        text: "Your stress is evidence that you care. Now care for yourself as much as you care about everything else.",
+                        footer: "🌱 Self-care isn't selfish"
+                    }
+                ]
             },
             lonely: {
                 emoji: '🤗',
-                text: "You are never truly alone. The universe conspires to connect beautiful souls. Your tribe is out there, and love is on its way to you.",
-                footer: "💫 Connection is just a heartbeat away"
+                quotes: [
+                    {
+                        text: "You are never truly alone. The universe conspires to connect beautiful souls. Your tribe is out there, and love is on its way to you.",
+                        footer: "💫 Connection is just a heartbeat away"
+                    },
+                    {
+                        text: "This solitude is temporary. Right now, someone somewhere is hoping to meet someone exactly like you.",
+                        footer: "🌟 Your people are looking for you too"
+                    },
+                    {
+                        text: "Being alone right now doesn't mean being forgotten. You matter more than you realize.",
+                        footer: "💕 You are held in countless hearts"
+                    },
+                    {
+                        text: "This quiet moment is preparing you for beautiful connections ahead. Your loneliness is making room for love.",
+                        footer: "🌈 Solitude is the soil where self-love grows"
+                    },
+                    {
+                        text: "The universe is aligning meetings and moments for you. Your isolation is about to become invitation.",
+                        footer: "✨ Connection is coming"
+                    }
+                ]
             },
             angry: {
                 emoji: '🌅',
-                text: "Your feelings are valid. Let this energy transform into positive change. You have the power to turn this fire into fuel for growth.",
-                footer: "🔥 From anger comes clarity"
+                quotes: [
+                    {
+                        text: "Your feelings are valid. Let this energy transform into positive change. You have the power to turn this fire into fuel for growth.",
+                        footer: "🔥 From anger comes clarity"
+                    },
+                    {
+                        text: "Anger is just passion looking for the right direction. Point it toward positive change.",
+                        footer: "⚡ Your fire can light the way"
+                    },
+                    {
+                        text: "This heat you feel is energy for transformation. You're not falling apart, you're breaking through.",
+                        footer: "🌋 Volcanic energy creates new ground"
+                    },
+                    {
+                        text: "Your anger is a messenger - what boundary needs setting? Your feelings are teaching you something important.",
+                        footer: "🛡️ Anger protects what matters"
+                    },
+                    {
+                        text: "Feel it, acknowledge it, then channel it. Your anger has the power to create incredible change.",
+                        footer: "💪 Transformed anger becomes strength"
+                    }
+                ]
             },
             tired: {
                 emoji: '🌙',
-                text: "Rest is not a luxury, it's a necessity. You've been working so hard. Give yourself permission to recharge - you deserve it.",
-                footer: "⭐ Rest is where magic happens"
+                quotes: [
+                    {
+                        text: "Rest is not a luxury, it's a necessity. You've been working so hard. Give yourself permission to recharge - you deserve it.",
+                        footer: "⭐ Rest is where magic happens"
+                    },
+                    {
+                        text: "Your body is asking for what it needs. Listen with love. Even phones need recharging.",
+                        footer: "🔋 Recharge to shine bright"
+                    },
+                    {
+                        text: "Exhaustion is a sign you've been strong for too long. Time to be gentle with yourself.",
+                        footer: "☁️ Rest is resistance in a culture of burnout"
+                    },
+                    {
+                        text: "You can't pour from an empty cup. Fill yours first. The world can wait while you restore.",
+                        footer: "☕ Self-care is how you take your power back"
+                    },
+                    {
+                        text: "Being tired means you've been trying. Now try resting - it's equally important.",
+                        footer: "🌜 In rest, we trust"
+                    }
+                ]
             },
             overwhelmed: {
                 emoji: '🎈',
-                text: "One breath, one moment, one step at a time. You don't need to see the whole staircase, just take the first step. You've got this!",
-                footer: "🌤️ After the storm comes clarity"
+                quotes: [
+                    {
+                        text: "One breath, one moment, one step at a time. You don't need to see the whole staircase, just take the first step. You've got this!",
+                        footer: "🌤️ After the storm comes clarity"
+                    },
+                    {
+                        text: "When everything feels like too much, remember: you can do anything, just not everything at once.",
+                        footer: "🌊 Ride the wave, don't fight it"
+                    },
+                    {
+                        text: "The mountain seems huge because you're close to it. Step back, breathe, then take one small step.",
+                        footer: "⛰️ Mountains are climbed one step at a time"
+                    },
+                    {
+                        text: "You're not drowning, you're learning to swim in deeper waters. Float for a moment.",
+                        footer: "💙 Even tsunamis eventually find calm"
+                    },
+                    {
+                        text: "This overwhelming feeling is temporary. Soon you'll look back amazed at how you navigated through.",
+                        footer: "🌟 You're stronger than the storm"
+                    }
+                ]
             },
             frustrated: {
                 emoji: '🌻',
-                text: "Frustration means you care deeply. This feeling is guiding you toward what truly matters. Trust the process - breakthrough is near.",
-                footer: "💪 Every setback is a setup for a comeback"
+                quotes: [
+                    {
+                        text: "Frustration means you care deeply. This feeling is guiding you toward what truly matters. Trust the process - breakthrough is near.",
+                        footer: "💪 Every setback is a setup for a comeback"
+                    },
+                    {
+                        text: "You're not stuck, you're stabilizing before the leap. Frustration often comes right before breakthrough.",
+                        footer: "🚀 The struggle is part of the story"
+                    },
+                    {
+                        text: "This friction you feel is creating forward motion. Diamonds need pressure, butterflies need struggle.",
+                        footer: "🦋 Frustration is growth in disguise"
+                    },
+                    {
+                        text: "Your standards are high and that's why you're frustrated. This means you're destined for greatness.",
+                        footer: "⭐ Excellence requires persistence"
+                    },
+                    {
+                        text: "Plot twist: this frustration is redirecting you toward something better. Trust the detour.",
+                        footer: "🗺️ Roadblocks are just redirects"
+                    }
+                ]
             }
         };
+        
+        // Function to get random quote
+        function getRandomQuote(mood) {
+            const moodData = quotesDatabase[mood];
+            const randomIndex = Math.floor(Math.random() * moodData.quotes.length);
+            return {
+                emoji: moodData.emoji,
+                ...moodData.quotes[randomIndex]
+            };
+        }
 
         const moodButtons = document.querySelectorAll('.mood-button');
         const quoteContainer = document.getElementById('quoteContainer');
@@ -379,7 +629,7 @@
                 
                 // Get the mood
                 const mood = this.dataset.mood;
-                const quote = quotes[mood];
+                const quote = getRandomQuote(mood);
                 
                 // Update quote content
                 quoteEmoji.textContent = quote.emoji;

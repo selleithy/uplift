@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Are You Feeling Today?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            font-size: 28px;
+            margin-bottom: 35px;
+            font-weight: 600;
+        }
+
+        .mood-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .mood-button {
+            background: white;
+            border: 2px solid transparent;
+            border-radius: 20px;
+            padding: 20px 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mood-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(103, 126, 234, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .mood-button:hover::before {
+            width: 200px;
+            height: 200px;
+        }
+
+        .mood-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: #667eea;
+        }
+
+        .mood-button.selected {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        }
+
+        .emoji {
+            font-size: 42px;
+            margin-bottom: 8px;
+            display: block;
+            animation: bounce 2s infinite;
+            animation-delay: var(--delay);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .mood-label {
+            font-size: 14px;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .quote-container {
+            display: none;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 25px;
+            color: white;
+            text-align: center;
+            animation: fadeIn 0.6s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-container::before {
+            content: '✨';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 30px;
+            opacity: 0.3;
+            animation: sparkle 3s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(180deg); }
+        }
+
+        .quote-container.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .quote-emoji {
+            font-size: 48px;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .quote-text {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .quote-footer {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 15px;
+        }
+
+        .reset-button {
+            display: none;
+            margin: 20px auto 0;
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .reset-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .reset-button.show {
+            display: block;
+        }
+
+        @media (max-width: 480px) {
+            .mood-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .emoji {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>How are you feeling today?</h1>
+        
+        <div class="mood-grid" id="moodGrid">
+            <button class="mood-button" data-mood="happy" style="--delay: 0s">
+                <span class="emoji">😊</span>
+                <span class="mood-label">Happy</span>
+            </button>
+            
+            <button class="mood-button" data-mood="excited" style="--delay: 0.1s">
+                <span class="emoji">🤗</span>
+                <span class="mood-label">Excited</span>
+            </button>
+            
+            <button class="mood-button" data-mood="grateful" style="--delay: 0.2s">
+                <span class="emoji">🙏</span>
+                <span class="mood-label">Grateful</span>
+            </button>
+            
+            <button class="mood-button" data-mood="calm" style="--delay: 0.3s">
+                <span class="emoji">😌</span>
+                <span class="mood-label">Calm</span>
+            </button>
+            
+            <button class="mood-button" data-mood="sad" style="--delay: 0.4s">
+                <span class="emoji">😢</span>
+                <span class="mood-label">Sad</span>
+            </button>
+            
+            <button class="mood-button" data-mood="anxious" style="--delay: 0.5s">
+                <span class="emoji">😰</span>
+                <span class="mood-label">Anxious</span>
+            </button>
+            
+            <button class="mood-button" data-mood="stressed" style="--delay: 0.6s">
+                <span class="emoji">😣</span>
+                <span class="mood-label">Stressed</span>
+            </button>
+            
+            <button class="mood-button" data-mood="lonely" style="--delay: 0.7s">
+                <span class="emoji">😔</span>
+                <span class="mood-label">Lonely</span>
+            </button>
+            
+            <button class="mood-button" data-mood="angry" style="--delay: 0.8s">
+                <span class="emoji">😠</span>
+                <span class="mood-label">Angry</span>
+            </button>
+            
+            <button class="mood-button" data-mood="tired" style="--delay: 0.9s">
+                <span class="emoji">😴</span>
+                <span class="mood-label">Tired</span>
+            </button>
+            
+            <button class="mood-button" data-mood="overwhelmed" style="--delay: 1s">
+                <span class="emoji">😵</span>
+                <span class="mood-label">Overwhelmed</span>
+            </button>
+            
+            <button class="mood-button" data-mood="frustrated" style="--delay: 1.1s">
+                <span class="emoji">😤</span>
+                <span class="mood-label">Frustrated</span>
+            </button>
+        </div>
+        
+        <div class="quote-container" id="quoteContainer">
+            <div class="quote-emoji" id="quoteEmoji"></div>
+            <div class="quote-text" id="quoteText"></div>
+            <div class="quote-footer" id="quoteFooter"></div>
+        </div>
+        
+        <button class="reset-button" id="resetButton">Choose Another Feeling</button>
+    </div>
+
+    <script>
+        const quotes = {
+            happy: {
+                emoji: '😊',
+                text: "That's wonderful! Your happiness is a light that brightens the world around you. Keep spreading those positive vibes!",
+                footer: "✨ Joy shared is joy doubled"
+            },
+            excited: {
+                emoji: '🎉',
+                text: "Your excitement is contagious! Channel that amazing energy into something that makes your heart sing. Great things are coming your way!",
+                footer: "🌟 Excitement is the spark of possibility"
+            },
+            grateful: {
+                emoji: '💝',
+                text: "Gratitude is the foundation of abundance. Your appreciative heart attracts even more blessings. Keep counting those beautiful moments!",
+                footer: "🙏 Gratitude turns what we have into enough"
+            },
+            calm: {
+                emoji: '🕊️',
+                text: "Peace is a superpower. Your calm presence brings balance to everything around you. Cherish this serene moment.",
+                footer: "🌊 In stillness, we find strength"
+            },
+            sad: {
+                emoji: '🌈',
+                text: "It's okay to feel this way. Your tears water the seeds of tomorrow's strength. Remember, even the darkest night will end, and the sun will rise again.",
+                footer: "💙 You are stronger than you know"
+            },
+            anxious: {
+                emoji: '🌸',
+                text: "Take a deep breath, dear soul. You've overcome every challenge before this one. Trust yourself - you have everything you need within you.",
+                footer: "🌺 This too shall pass"
+            },
+            stressed: {
+                emoji: '🌿',
+                text: "Pause and breathe. You don't have to carry the weight of the world. Take it one step at a time - you're doing better than you think.",
+                footer: "💚 Progress, not perfection"
+            },
+            lonely: {
+                emoji: '🤗',
+                text: "You are never truly alone. The universe conspires to connect beautiful souls. Your tribe is out there, and love is on its way to you.",
+                footer: "💫 Connection is just a heartbeat away"
+            },
+            angry: {
+                emoji: '🌅',
+                text: "Your feelings are valid. Let this energy transform into positive change. You have the power to turn this fire into fuel for growth.",
+                footer: "🔥 From anger comes clarity"
+            },
+            tired: {
+                emoji: '🌙',
+                text: "Rest is not a luxury, it's a necessity. You've been working so hard. Give yourself permission to recharge - you deserve it.",
+                footer: "⭐ Rest is where magic happens"
+            },
+            overwhelmed: {
+                emoji: '🎈',
+                text: "One breath, one moment, one step at a time. You don't need to see the whole staircase, just take the first step. You've got this!",
+                footer: "🌤️ After the storm comes clarity"
+            },
+            frustrated: {
+                emoji: '🌻',
+                text: "Frustration means you care deeply. This feeling is guiding you toward what truly matters. Trust the process - breakthrough is near.",
+                footer: "💪 Every setback is a setup for a comeback"
+            }
+        };
+
+        const moodButtons = document.querySelectorAll('.mood-button');
+        const quoteContainer = document.getElementById('quoteContainer');
+        const quoteEmoji = document.getElementById('quoteEmoji');
+        const quoteText = document.getElementById('quoteText');
+        const quoteFooter = document.getElementById('quoteFooter');
+        const resetButton = document.getElementById('resetButton');
+
+        moodButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove previous selections
+                moodButtons.forEach(btn => btn.classList.remove('selected'));
+                
+                // Add selection to clicked button
+                this.classList.add('selected');
+                
+                // Get the mood
+                const mood = this.dataset.mood;
+                const quote = quotes[mood];
+                
+                // Update quote content
+                quoteEmoji.textContent = quote.emoji;
+                quoteText.textContent = quote.text;
+                quoteFooter.textContent = quote.footer;
+                
+                // Show quote with animation
+                quoteContainer.classList.remove('show');
+                setTimeout(() => {
+                    quoteContainer.classList.add('show');
+                }, 100);
+                
+                // Show reset button
+                resetButton.classList.add('show');
+                
+                // Scroll to quote on mobile
+                setTimeout(() => {
+                    quoteContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 300);
+            });
+        });
+
+        resetButton.addEventListener('click', function() {
+            // Reset everything
+            moodButtons.forEach(btn => btn.classList.remove('selected'));
+            quoteContainer.classList.remove('show');
+            resetButton.classList.remove('show');
+            
+            // Scroll back to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
